@@ -1,1 +1,1255 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Business Analysis - SKU to QR Code Generation Process">
+    <title>SOW - SKU to QR Code Generation</title>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #059669;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --background: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: white;
+            padding: 45px 35px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #dbeafe;
+            font-size: 15px;
+        }
+
+        .section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 17px;
+            margin: 22px 0 12px;
+            color: #334155;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        .highlight {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            border-radius: 5px;
+            margin: 18px 0;
+        }
+
+        .success-box {
+            background: #ecfdf5;
+            border-left: 4px solid var(--success);
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 22px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin: 25px auto;
+            max-width: 650px;
+        }
+
+        .flow-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .flow-box.green {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .flow-box.dark {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+
+        .flow-box small {
+            display: block;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .flow-box.dark small {
+            color: #dbeafe;
+        }
+
+        .arrow {
+            font-size: 23px;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .module {
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .module h3 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        code {
+            font-family: Consolas, Monaco, monospace;
+        }
+
+        .status-success {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .status-error {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 10px;
+            }
+
+            .section {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+
+            header {
+                background: #1e40af !important;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>SKU to QR Code Generation</h1>
+        <p>Statement of Work (SOW) - Business Process & Functional Analysis</p>
+        <p>Business Domain: Product Content Management / E-commerce</p>
+    </header>
+
+
+    <!-- SECTION 1 -->
+    <section class="section">
+
+        <h2>1. Business Overview</h2>
+
+        <span class="tag">Business Objective</span>
+
+        <p>
+            The objective of this business process is to generate a unique
+            QR Code for each product SKU. Each QR Code contains the online
+            product URL, allowing customers to scan the QR Code and navigate
+            directly to the corresponding product page.
+        </p>
+
+        <div class="highlight">
+            <strong>Business Goal:</strong>
+            <p>
+                Establish a mapping between Product SKU and Product URL,
+                then integrate the mapped data into the QR Code Generation
+                System.
+            </p>
+        </div>
+
+        <h3>1.1 Overall Business Process</h3>
+
+        <div class="flow">
+
+            <div class="flow-box">
+                <strong>Input 1 - SKU List</strong>
+                <small>Product SKU list provided by Product Content</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Input 2 - Product Slug Database</strong>
+                <small>SKU, GID, Product Name, State and URL</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>SQL Query & URL Mapping</strong>
+                <small>Retrieve Product URL based on SKU</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>URL Concatenation / Data Preparation</strong>
+                <small>Prepare and validate product URL</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Excel Template Generation</strong>
+                <small>SKU_CODE and CODE_TEXT</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box dark">
+                <strong>QR Code Generation System</strong>
+                <small>Upload template and generate QR Code</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box green">
+                <strong>Generated QR Code</strong>
+                <small>One QR Code corresponding to each SKU</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box green">
+                <strong>Customer Scans QR Code</strong>
+                <small>Redirect to the corresponding online product page</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 2 -->
+    <section class="section">
+
+        <h2>2. Excel File Analysis</h2>
+
+        <h3>2.1 File 1 - qrcode_import_template.xlsx</h3>
+
+        <span class="tag">Output / Import Template</span>
+
+        <p>
+            This file is used as the input template for the QR Code
+            Generation System.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Business Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>SKU_CODE</strong></td>
+                    <td>Product SKU identifier.</td>
+                </tr>
+                <tr>
+                    <td><strong>CODE_TEXT</strong></td>
+                    <td>Product URL that will be encoded into the QR Code.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Sample Data</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>SKU_CODE</th>
+                    <th>CODE_TEXT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>819862</td>
+                    <td>https://aeoneshop.com/product/42930/avn-mang-cut-mini-100g-100g</td>
+                </tr>
+                <tr>
+                    <td>10568248</td>
+                    <td>https://aeoneshop.com/product/43530/home-coordy-tam-trai-lam-mat-bo-chun-cool-ss25-160x200cm-mau-xanh-la</td>
+                </tr>
+                <tr>
+                    <td>10644973</td>
+                    <td>https://aeoneshop.com/product/43593/lc-foods-gio-thu-500g-500g</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="highlight">
+            <strong>Important:</strong>
+            CODE_TEXT is not the SKU. It is the complete product URL
+            that will be encoded into the QR Code.
+        </div>
+
+        <h3>2.2 File 2 - SLUG11.12.xlsx</h3>
+
+        <span class="tag">Source Data / Product Mapping</span>
+
+        <p>
+            This file contains product information used to retrieve
+            the corresponding URL based on SKU.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Business Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SKU</td>
+                    <td>Product SKU identifier.</td>
+                </tr>
+                <tr>
+                    <td>GID</td>
+                    <td>Product ID in the online system.</td>
+                </tr>
+                <tr>
+                    <td>NAME</td>
+                    <td>Product name.</td>
+                </tr>
+                <tr>
+                    <td>STATE</td>
+                    <td>Product data status.</td>
+                </tr>
+                <tr>
+                    <td>URL</td>
+                    <td>Online product URL.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Data Statistics</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Data Item</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total Records</td>
+                    <td>62,139</td>
+                </tr>
+                <tr>
+                    <td>Blank SKU Records</td>
+                    <td>894</td>
+                </tr>
+                <tr>
+                    <td>Unique Non-blank SKU</td>
+                    <td>61,245</td>
+                </tr>
+                <tr>
+                    <td>Unique GID</td>
+                    <td>62,139</td>
+                </tr>
+                <tr>
+                    <td>Unique URL</td>
+                    <td>62,139</td>
+                </tr>
+                <tr>
+                    <td>Records with STATE = 0</td>
+                    <td>23</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="warning-box">
+            <strong>Note:</strong>
+            The business meaning of STATE values should be confirmed
+            with the data owner before applying any filtering conditions.
+        </div>
+
+        <h3>2.3 Data Mapping Validation</h3>
+
+        <p>
+            The three sample SKU records in the import template were
+            successfully matched with the corresponding records in
+            the Product Slug file.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>SKU_CODE</th>
+                    <th>GID</th>
+                    <th>Mapping Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>819862</td>
+                    <td>42930</td>
+                    <td class="status-success">Matched</td>
+                </tr>
+                <tr>
+                    <td>10568248</td>
+                    <td>43530</td>
+                    <td class="status-success">Matched</td>
+                </tr>
+                <tr>
+                    <td>10644973</td>
+                    <td>43593</td>
+                    <td class="status-success">Matched</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="success-box">
+            <strong>Validation Result: 3/3 SKU matched successfully.</strong>
+            <p>
+                The URL retrieved from the Product Slug file matches
+                the CODE_TEXT value in the QR import template.
+            </p>
+        </div>
+
+        <h3>Data Mapping Logic</h3>
+
+        <pre>
+qrcode_import_template.SKU_CODE
+                =
+SLUG.SKU
+
+                ↓
+
+         Retrieve SLUG.URL
+
+                ↓
+
+       Populate CODE_TEXT
+        </pre>
+
+        <div class="warning-box">
+            The URL field already contains the complete URL:
+            https://aeoneshop.com/product/...
+
+            Additional domain concatenation is not required
+            when using this existing URL field.
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 3 -->
+    <section class="section">
+
+        <h2>3. Business Process Diagram</h2>
+
+        <span class="tag">End-to-End Business Flow</span>
+
+        <p>
+            This process describes the activities, decision points
+            and exception handling from SKU input to QR Code verification.
+        </p>
+
+        <div class="flow">
+
+            <div class="flow-box">
+                <strong>START</strong>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Receive SKU List from Product Content
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Load SKU List
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                SQL Query Product Slug Database
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Join SKU with Product Data
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Decision: Does SKU Exist?</strong>
+                <small>No → Error List: SKU Not Found</small>
+                <small>Yes → Retrieve Product URL</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Decision: Is URL Valid?</strong>
+                <small>No → Error List: Missing / Invalid URL</small>
+                <small>Yes → Map SKU_CODE and CODE_TEXT</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Generate Excel Import Template
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Data Validation
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Decision: Is Data Valid?</strong>
+                <small>No → Review and Correct Data</small>
+                <small>Yes → Upload File</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Upload File to QR System
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Decision: Upload Successful?</strong>
+                <small>No → Upload Error Notification</small>
+                <small>Yes → QR Code Generation</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box green">
+                Generate and Export QR Code
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box green">
+                Scan QR Code and Verify Redirect
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box dark">
+                END
+            </div>
+
+        </div>
+
+        <h3>3.1 Process Description</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Activity</th>
+                    <th>Business Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>01</td>
+                    <td>Receive SKU List</td>
+                    <td>Product Content receives the list of SKUs requiring QR Codes.</td>
+                </tr>
+                <tr>
+                    <td>02</td>
+                    <td>SQL Query</td>
+                    <td>Retrieve product data from the Product Slug Database.</td>
+                </tr>
+                <tr>
+                    <td>03</td>
+                    <td>Data Mapping</td>
+                    <td>Map each SKU to its corresponding Product URL.</td>
+                </tr>
+                <tr>
+                    <td>04</td>
+                    <td>URL Preparation</td>
+                    <td>Normalize or concatenate URL if required.</td>
+                </tr>
+                <tr>
+                    <td>05</td>
+                    <td>Template Generation</td>
+                    <td>Populate the Excel template with SKU_CODE and CODE_TEXT.</td>
+                </tr>
+                <tr>
+                    <td>06</td>
+                    <td>Data Validation</td>
+                    <td>Validate SKU, URL, duplicate records and missing data.</td>
+                </tr>
+                <tr>
+                    <td>07</td>
+                    <td>Upload</td>
+                    <td>Upload the completed template to the QR Generation System.</td>
+                </tr>
+                <tr>
+                    <td>08</td>
+                    <td>QR Generation</td>
+                    <td>Generate QR Code based on CODE_TEXT.</td>
+                </tr>
+                <tr>
+                    <td>09</td>
+                    <td>Output</td>
+                    <td>Export the QR Code corresponding to each SKU.</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Verification</td>
+                    <td>Scan QR Code to verify the correct product redirect.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+
+    <!-- SECTION 4 -->
+    <section class="section">
+
+        <h2>4. Data Flow Diagram</h2>
+
+        <span class="tag">Data Integration</span>
+
+        <p>
+            This diagram describes how product data moves between
+            Product Content, the database, the Excel template
+            and the QR Code Generation System.
+        </p>
+
+        <div class="flow">
+
+            <div class="flow-box">
+                <strong>Product Content</strong>
+                <small>SKU List Input</small>
+            </div>
+
+            <div class="arrow">↓ SKU List</div>
+
+            <div class="flow-box">
+                <strong>SQL Query Engine</strong>
+                <small>Execute SKU lookup query</small>
+            </div>
+
+            <div class="arrow">↑ SKU / GID / URL</div>
+
+            <div class="flow-box">
+                <strong>Product Slug Database</strong>
+                <small>Source product data</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>SKU - URL Mapping</strong>
+                <small>Match SKU with product URL</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Data Validation</strong>
+                <small>Check missing data and invalid mapping</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Excel Import Template</strong>
+                <small>SKU_CODE / CODE_TEXT</small>
+            </div>
+
+            <div class="arrow">↓ Upload</div>
+
+            <div class="flow-box dark">
+                <strong>QR Code Generation System</strong>
+                <small>Generate QR Code from CODE_TEXT</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box green">
+                <strong>QR Code Output</strong>
+                <small>Generated QR Code files</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Customer</strong>
+                <small>Scan QR Code</small>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box green">
+                <strong>AEON E-Shop Product Page</strong>
+                <small>Redirect to the online product URL</small>
+            </div>
+
+        </div>
+
+        <h3>4.1 Data Flow Summary</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Source</th>
+                    <th>Data</th>
+                    <th>Destination</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Product Content</td>
+                    <td>SKU List</td>
+                    <td>SQL Query</td>
+                </tr>
+                <tr>
+                    <td>Product Slug Database</td>
+                    <td>SKU, GID, URL</td>
+                    <td>SQL Query</td>
+                </tr>
+                <tr>
+                    <td>SQL Query</td>
+                    <td>SKU - URL Mapping</td>
+                    <td>Data Validation</td>
+                </tr>
+                <tr>
+                    <td>Data Validation</td>
+                    <td>SKU_CODE, CODE_TEXT</td>
+                    <td>Excel Template</td>
+                </tr>
+                <tr>
+                    <td>Excel Template</td>
+                    <td>SKU_CODE, CODE_TEXT</td>
+                    <td>QR Generation System</td>
+                </tr>
+                <tr>
+                    <td>QR Generation System</td>
+                    <td>QR Code</td>
+                    <td>Customer</td>
+                </tr>
+                <tr>
+                    <td>Customer</td>
+                    <td>QR Scan</td>
+                    <td>AEON E-Shop Product Page</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+
+    <!-- SECTION 5 -->
+    <section class="section">
+
+        <h2>5. SQL Logic - Product URL Retrieval</h2>
+
+        <span class="tag">Technical Business Logic</span>
+
+        <h3>5.1 Business Logic</h3>
+
+        <ol>
+            <li>Receive SKU from the input list.</li>
+            <li>Search for the corresponding SKU in the Product Slug Database.</li>
+            <li>Retrieve the Product URL.</li>
+            <li>Assign SKU to SKU_CODE.</li>
+            <li>Assign Product URL to CODE_TEXT.</li>
+            <li>Export the completed Excel template.</li>
+        </ol>
+
+        <h3>5.2 SQL Query Example</h3>
+
+        <p>
+            Assuming two database tables:
+        </p>
+
+        <ul>
+            <li><strong>SKU_INPUT:</strong> Input SKU list.</li>
+            <li><strong>PRODUCT_SLUG:</strong> Product information and URL.</li>
+        </ul>
+
+        <pre><code>SELECT
+    A.SKU AS SKU_CODE,
+    B.URL AS CODE_TEXT
+FROM SKU_INPUT A
+LEFT JOIN PRODUCT_SLUG B
+    ON A.SKU = B.SKU;</code></pre>
+
+        <div class="highlight">
+            <strong>SQL Logic:</strong>
+            LEFT JOIN ensures that all input SKUs remain in the query result,
+            including SKUs that do not have a matching record in the source.
+            Missing URLs can therefore be identified and handled.
+        </div>
+
+        <h3>5.3 URL Concatenation Logic</h3>
+
+        <p>
+            If the database only stores the product slug instead of
+            the complete URL, concatenate the domain, GID and slug.
+        </p>
+
+        <pre><code>SELECT
+    A.SKU AS SKU_CODE,
+    CONCAT(
+        'https://aeoneshop.com/product/',
+        B.GID,
+        '/',
+        B.SLUG
+    ) AS CODE_TEXT
+FROM SKU_INPUT A
+LEFT JOIN PRODUCT_SLUG B
+    ON A.SKU = B.SKU;</code></pre>
+
+        <div class="warning-box">
+            <strong>Important Technical Note:</strong>
+            <p>
+                The current SLUG11.12.xlsx file already contains a complete
+                URL in the URL column.
+            </p>
+            <p>
+                Therefore, additional domain concatenation is unnecessary
+                when retrieving the existing URL field.
+            </p>
+            <p>
+                The SQL above is only an example for databases that
+                store URL components separately.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 6 -->
+    <section class="section">
+
+        <h2>6. Functional Analysis</h2>
+
+        <span class="tag">Functional Modules</span>
+
+        <p>
+            The business process can be divided into five functional
+            modules to define the system scope and development requirements.
+        </p>
+
+        <div class="grid">
+
+            <div class="module">
+                <h3>Module 1 - SKU Input Management</h3>
+
+                <ul>
+                    <li>Receive SKU list from Product Content.</li>
+                    <li>Validate SKU format.</li>
+                    <li>Check blank SKU records.</li>
+                    <li>Check duplicate SKUs.</li>
+                    <li>Support multiple SKU records.</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h3>Module 2 - Product URL Retrieval</h3>
+
+                <ul>
+                    <li>Query Product Slug Database.</li>
+                    <li>Map SKU with Product URL.</li>
+                    <li>Check SKU existence.</li>
+                    <li>Validate URL availability.</li>
+                    <li>Identify multiple URL mappings.</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h3>Module 3 - Template Generation</h3>
+
+                <ul>
+                    <li>Automatically populate Excel template.</li>
+                    <li>Maintain correct column structure.</li>
+                    <li>Ensure correct SKU - URL mapping.</li>
+                    <li>Export completed Excel file.</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h3>Module 4 - QR Code Generation</h3>
+
+                <ul>
+                    <li>Upload Excel file to the system.</li>
+                    <li>Read SKU_CODE and CODE_TEXT.</li>
+                    <li>Generate QR Code for each SKU.</li>
+                    <li>Notify successful or failed generation.</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h3>Module 5 - Output & Verification</h3>
+
+                <ul>
+                    <li>Export generated QR Codes.</li>
+                    <li>Maintain SKU and QR Code mapping.</li>
+                    <li>Verify QR Code scanning.</li>
+                    <li>Verify redirect to correct Product URL.</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 7 -->
+    <section class="section">
+
+        <h2>7. Business Rules & Exception Handling</h2>
+
+        <span class="tag">Business Validation Rules</span>
+
+        <h3>7.1 Business Rules</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rule ID</th>
+                    <th>Business Rule</th>
+                    <th>Expected Behavior</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>BR01</td>
+                    <td>SKU must exist in the source database.</td>
+                    <td>Mark SKU as an error if no matching record exists.</td>
+                </tr>
+                <tr>
+                    <td>BR02</td>
+                    <td>Product URL must not be empty.</td>
+                    <td>Do not generate QR Code if URL is missing.</td>
+                </tr>
+                <tr>
+                    <td>BR03</td>
+                    <td>SKU must map to the correct Product URL.</td>
+                    <td>Prevent incorrect product URL mapping.</td>
+                </tr>
+                <tr>
+                    <td>BR04</td>
+                    <td>SKU should not be duplicated in the input file.</td>
+                    <td>Notify or handle duplicate records.</td>
+                </tr>
+                <tr>
+                    <td>BR05</td>
+                    <td>Product URL must follow the required format.</td>
+                    <td>Only accept valid URLs based on business rules.</td>
+                </tr>
+                <tr>
+                    <td>BR06</td>
+                    <td>Import template must follow the required structure.</td>
+                    <td>Ensure SKU_CODE and CODE_TEXT columns exist.</td>
+                </tr>
+                <tr>
+                    <td>BR07</td>
+                    <td>QR Code content must equal CODE_TEXT.</td>
+                    <td>Encode the correct Product URL into QR Code.</td>
+                </tr>
+                <tr>
+                    <td>BR08</td>
+                    <td>QR Code must redirect to the correct Product URL.</td>
+                    <td>Verify the destination after scanning.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>7.2 Exception Handling</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Expected Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SKU not found in database</td>
+                    <td class="status-error">Error: SKU Not Found</td>
+                </tr>
+                <tr>
+                    <td>SKU exists but URL is empty</td>
+                    <td class="status-error">Error: Missing URL</td>
+                </tr>
+                <tr>
+                    <td>SKU maps to multiple URLs</td>
+                    <td class="status-error">Error: Multiple URL Mapping</td>
+                </tr>
+                <tr>
+                    <td>Invalid Excel template</td>
+                    <td class="status-error">Error: Invalid Template</td>
+                </tr>
+                <tr>
+                    <td>File upload failure</td>
+                    <td class="status-error">Error: Upload Failed</td>
+                </tr>
+                <tr>
+                    <td>QR Code generation failure</td>
+                    <td class="status-error">Error: QR Generation Failed</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>7.3 Recommended Error Handling Flow</h3>
+
+        <div class="flow">
+
+            <div class="flow-box">
+                Input SKU List
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                SQL Query & Data Validation
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                <strong>Any Invalid Records?</strong>
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="grid">
+
+                <div class="module">
+                    <h3 class="status-error">YES - Error Found</h3>
+                    <ul>
+                        <li>Generate Error List.</li>
+                        <li>Identify invalid SKU.</li>
+                        <li>Notify Product Content.</li>
+                        <li>Correct source data.</li>
+                        <li>Reprocess failed records.</li>
+                    </ul>
+                </div>
+
+                <div class="module">
+                    <h3 class="status-success">NO - Valid Data</h3>
+                    <ul>
+                        <li>Generate Excel Template.</li>
+                        <li>Upload to QR System.</li>
+                        <li>Generate QR Codes.</li>
+                        <li>Export results.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            SKU to QR Code Generation - Business Analysis Document
+        </p>
+        <p>
+            Prepared for Product Content / IT Development Team
+        </p>
+    </footer>
+
+</div>
+
+</body>
+</html>
+
